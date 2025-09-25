@@ -4,7 +4,8 @@ import { z } from 'zod';
 
 const idSchema = z.object({ id: z.string().uuid() });
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const params = await context.params;
   const parsed = idSchema.safeParse(params);
   if (!parsed.success) {
     return NextResponse.json({ error: { code: 400, message: 'Invalid vehicle id' } }, { status: 400 });
@@ -19,7 +20,8 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   return NextResponse.json({ data: vehicle });
 }
 
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const params = await context.params;
   const parsed = idSchema.safeParse(params);
   if (!parsed.success) {
     return NextResponse.json({ error: { code: 400, message: 'Invalid vehicle id' } }, { status: 400 });
@@ -37,7 +39,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const params = await context.params;
   const parsed = idSchema.safeParse(params);
   if (!parsed.success) {
     return NextResponse.json({ error: { code: 400, message: 'Invalid vehicle id' } }, { status: 400 });

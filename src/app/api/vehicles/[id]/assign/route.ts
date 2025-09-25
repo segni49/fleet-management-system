@@ -5,7 +5,8 @@ import { z } from 'zod';
 
 const AssignSchema = z.object({ driverId: z.string().uuid() });
 
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const params = await context.params;
   const { id: vehicleId } = params;
   const body = await req.json();
   const parsed = AssignSchema.safeParse(body);

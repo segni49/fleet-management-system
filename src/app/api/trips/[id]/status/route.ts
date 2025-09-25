@@ -4,7 +4,8 @@ import { z } from 'zod';
 
 const statusSchema = z.object({ nextStatus: z.enum(['in_progress', 'completed', 'cancelled']) });
 
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const params = await context.params;
   const parsed = z.object({ id: z.string().uuid() }).safeParse(params);
   if (!parsed.success) {
     return NextResponse.json({ error: { code: 400, message: 'Invalid trip id' } }, { status: 400 });
